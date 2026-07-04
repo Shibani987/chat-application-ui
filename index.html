@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="chat-shell" aria-label="Chat application">
+      <aside class="sidebar" aria-label="Conversations">
+        <header class="brand-bar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1>Real Chat</h1>
+          </div>
+          <button class="icon-button" type="button" aria-label="Start new chat">+</button>
+        </header>
+
+        <label class="search-box" aria-label="Search conversations">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="People, teams, messages" autocomplete="off" />
+        </label>
+
+        <nav class="filter-tabs" aria-label="Conversation filters">
+          <button class="filter-tab active" type="button" data-filter="all">All</button>
+          <button class="filter-tab" type="button" data-filter="unread">Unread</button>
+          <button class="filter-tab" type="button" data-filter="teams">Teams</button>
+        </nav>
+
+        <section class="conversation-list" id="conversationList" aria-label="Conversation list"></section>
+      </aside>
+
+      <section class="chat-panel" aria-label="Current conversation">
+        <header class="chat-header">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Show conversations">☰</button>
+          <div class="avatar large" id="activeAvatar">AM</div>
+          <div class="chat-title">
+            <p class="eyebrow" id="activeStatus">Online now</p>
+            <h2 id="activeName">Avery Morgan</h2>
+          </div>
+          <div class="header-actions" aria-label="Conversation actions">
+            <button class="icon-button" type="button" aria-label="Start call">☎</button>
+            <button class="icon-button" type="button" aria-label="Open video">▣</button>
+            <button class="icon-button" type="button" aria-label="More options">⋯</button>
+          </div>
+        </header>
+
+        <div class="message-stream" id="messageStream" aria-live="polite"></div>
+
+        <form class="composer" id="composerForm">
+          <button class="icon-button" type="button" aria-label="Attach file">＋</button>
+          <input id="messageInput" type="text" placeholder="Write a message..." autocomplete="off" />
+          <button class="send-button" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="details-panel" aria-label="Contact details">
+        <section class="profile-card">
+          <div class="avatar profile" id="profileAvatar">AM</div>
+          <h2 id="profileName">Avery Morgan</h2>
+          <p id="profileRole">Product Lead at Northstar</p>
+          <div class="profile-actions">
+            <button type="button">Message</button>
+            <button type="button">Schedule</button>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="section-head">
+            <h3>Shared Files</h3>
+            <button type="button">View all</button>
+          </div>
+          <div class="file-list" id="fileList"></div>
+        </section>
+
+        <section class="detail-section">
+          <div class="section-head">
+            <h3>Conversation Notes</h3>
+          </div>
+          <ul class="notes" id="notesList"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
